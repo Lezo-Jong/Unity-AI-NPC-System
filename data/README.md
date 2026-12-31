@@ -28,6 +28,7 @@ Training does not use these rows directly. `Tools/train.py --target decision` (t
 |---|---|---|
 | `before_sword_trim/` | Original, untrimmed versions of 4 files in `human/` | A bug left one character unable to deal sword damage after respawning: the cooldown flag stayed false. In `human/` each file is cut at the first death after which that side never hit again (S01 at 52.8 s, S03 at 166.8 s, S04 at 100.8 s, S05 at 190.3 s). The bug was fixed in commit `57fbfbd` |
 | `before_npc_fix/` | One session against the FSM opponent recorded before the NPC animation-lock fix | Before commit `d713dec`, the opponent NPC could block while its attack animation was still playing |
+| `before_sword_auto_off/` | Preliminary human-baseline series of 20 matches (2026-11-25 20:34–20:46, 17 wins) | The sword collider could stay active after an attack: 26 of 302 hits came more than 1 s after a swing. The 100 matches in `human_baseline/` were played after the fix |
 | `opponent_label_original/` | The two S02 files as originally saved | `opponent_type` was saved as `RandomBrain` although the NPC ran `FSMBrain`. The participant confirmed the actual brain. In `human/` only this column was corrected; nothing else was changed |
 
 Short test sessions recorded on 2026-10-16 before the gameplay fixes (18:10–18:59) are not included.
@@ -181,3 +182,13 @@ Sensitivity analysis without S01 (writes the model to a separate file so the shi
 ```bash
 python Tools/train.py --data data/human --exclude "P01_S01_*.csv" --out player_ai_without_S01.onnx --report Tools/results/sensitivity_without_S01/train_report.json
 ```
+
+Additional analyses for the Technologies revision (trend over the 100 human matches, sampling interval, state bins, labeling horizon, network size, feature groups):
+
+```bash
+python Tools/revision_analysis.py trend rate bins model
+```
+
+Outputs: `Tools/results/revision/`.
+
+Inference benchmark for 1–200 agents with 1, 2, 4 and 8 cores: `Tools/benchmark/SentisBenchmark.cs` (Editor script, run with `-executeMethod SentisBenchmark.Run`); results in `Tools/results/revision/sentis_benchmark/` (file name: cores and repeat).

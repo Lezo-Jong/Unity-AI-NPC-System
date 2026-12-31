@@ -1,0 +1,24 @@
+logged interval: median 0.102 s, 95th pct 0.112 s
+
+Duration of complete action episodes (s)
+             count  mean   std  min  10%  50%   90%  max
+action                                                  
+Block        151.0  0.31  0.03  0.2  0.3  0.3  0.40  0.4
+Crouch       318.0  0.65  0.53  0.2  0.2  0.5  1.40  3.1
+CrouchBlock  160.0  0.30  0.04  0.2  0.3  0.3  0.30  0.4
+CrouchSlash   65.0  0.68  0.04  0.6  0.6  0.7  0.70  0.7
+Idle         474.0  0.60  0.38  0.1  0.2  0.5  1.00  2.5
+Jump          85.0  0.70  0.02  0.6  0.7  0.7  0.70  0.8
+Move         154.0  0.51  0.55  0.1  0.1  0.3  1.07  4.1
+Slash         74.0  1.21  0.05  1.1  1.2  1.2  1.30  1.3
+Slash2        48.0  1.24  0.06  1.1  1.2  1.2  1.30  1.3
+Slash3        32.0  1.87  0.05  1.8  1.8  1.9  1.90  1.9
+free-state episodes (Idle/Move/Crouch): 946; shorter than 0.2 s 5.6%, 0.3 s 18.0%, 0.5 s 46.3%
+locked-action episodes: 615; shorter than 0.5 s 50.6%
+
+If only every k-th sample had been kept (mean over all k phases)
+interval s | action episodes missed % | free-state episodes missed % | mean delay in seeing an opponent attack onset s | decision samples
+0.1 | 0.0 | 0.0 | 0.00
+0.2 | 0.1 | 3.3 | 0.05
+0.3 | 0.7 | 8.4 | 0.10
+0.5 | 19.7 | 21.1 | 0.20

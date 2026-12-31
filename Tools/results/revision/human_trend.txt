@@ -1,0 +1,44 @@
+matches in table 100, matches found in log 100
+check: correlation of log segment length with match duration 1.0000
+
+Blocks of 25 matches
+block | wins | hits landed | hits received | duration s | attack % | defense % | crouch % | def. reactivity
+1-25 | 20 | 6.64 | 4.60 | 23.4 | 27.1 | 16.6 | 15.8 | 0.105
+26-50 | 24 | 7.08 | 4.28 | 25.1 | 23.3 | 13.8 | 15.4 | 0.118
+51-75 | 23 | 7.08 | 4.44 | 22.8 | 24.0 | 15.2 | 17.1 | 0.132
+76-100 | 22 | 6.88 | 3.76 | 21.7 | 21.9 | 17.2 | 9.5 | 0.210
+
+Spearman correlation with match index (n = 100), Holm over the tests
+  win         rho +0.057  p 0.5731  Holm p 1.0000
+  npc_hits    rho -0.023  p 0.8191  Holm p 1.0000
+  opp_hits    rho -0.147  p 0.1431  Holm p 0.8586
+  duration_s  rho -0.085  p 0.4014  Holm p 1.0000
+  attack      rho +0.094  p 0.3507  Holm p 1.0000
+  defense     rho -0.132  p 0.1917  Holm p 0.9584
+  crouch      rho -0.229  p 0.0219  Holm p 0.1532
+wins, first vs second half: 44/50 vs 45/50, Fisher p = 1.000
+
+First vs second half of the matches (permutation of matches, 1000 draws)
+  JS 0.0138 (null mean 0.0085, 95th pct 0.0189), p = 0.151
+  conditional JS 0.0258 (null mean 0.0263, 95th pct 0.0405), p = 0.470
+  defensive reactivity 0.112 -> 0.172, difference +0.060, p = 0.113 (two-sided)
+             first half  second half
+Idle               32.8         39.9
+Move                8.3          4.9
+Slash              15.3         15.3
+Slash2              4.3          4.3
+Slash3              4.1          3.5
+Block               6.1         10.1
+CrouchBlock         7.5          4.5
+Jump                0.3          0.2
+Crouch             14.0         12.0
+CrouchSlash         7.3          5.4
+
+Conditional JS of the controllers against each half
+  Random    first 0.153  second 0.205  all 0.171
+  FSM       first 0.389  second 0.380  all 0.382
+  ML        first 0.078  second 0.085  all 0.075
+  MLAdj     first 0.075  second 0.061  all 0.063
+  FM        first 0.152  second 0.205  all 0.172
+  MLA_DP    first 0.076  second 0.059  all 0.062
+  MLA_Tick  first 0.357  second 0.324  all 0.339
