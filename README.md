@@ -93,7 +93,7 @@ Accuracy was below the baseline in 17 of the 25 runs, because class weighting fa
 
 - All human data come from one participant.
 - The demonstrations were recorded before the hit rule was unified, so they should be collected again.
-- Human-likeness was measured from action statistics only. No blind user study has been run.
+- Only behavioral similarity was measured, from action statistics. Perceived human-likeness was not tested, and no blind user study has been run.
 
 ## Next experiments
 
