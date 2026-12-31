@@ -66,7 +66,7 @@ def rate(d, labels):
 
 
 def bin_ids(d, edges):
-    return d["opp_attacking"].astype(int).astype(str) + "_" + pd.cut(d["dist"], edges).astype(str)
+    return d["opp_attacking"].astype(int).astype(str) + "_" + pd.cut(d["dist"], edges, include_lowest=True).astype(str)
 
 
 def cjs(d, h, edges, min_n=30):

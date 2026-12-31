@@ -1,0 +1,37 @@
+1. Bootstrap over matches with the human reference fixed (as in Table 7) or resampled (2000 resamples): mean [95% interval]
+  training sessions, reference fixed (7 units): MLAdj - FM  conditional JS -0.021 [-0.031, -0.009] | JS 0.010 [0.006, 0.014]
+  training sessions, reference fixed (7 units): MLAdj - ML  conditional JS -0.074 [-0.105, -0.047] | JS -0.064 [-0.074, -0.055]
+  training sessions, reference fixed (7 units): MLAdj - MLA_DP  conditional JS 0.011 [0.001, 0.024] | JS -0.003 [-0.007, 0.002]
+  training sessions, reference resampled (7 units): MLAdj - FM  conditional JS -0.021 [-0.047, 0.003] | JS 0.011 [-0.002, 0.025]
+  training sessions, reference resampled (7 units): MLAdj - ML  conditional JS -0.073 [-0.112, -0.038] | JS -0.063 [-0.080, -0.046]
+  training sessions, reference resampled (7 units): MLAdj - MLA_DP  conditional JS 0.010 [-0.010, 0.029] | JS -0.003 [-0.011, 0.004]
+  human baseline, reference fixed (100 units): MLAdj - FM  conditional JS -0.110 [-0.127, -0.094] | JS -0.007 [-0.014, -0.000]
+  human baseline, reference fixed (100 units): MLAdj - ML  conditional JS -0.013 [-0.021, -0.004] | JS -0.016 [-0.023, -0.009]
+  human baseline, reference fixed (100 units): MLAdj - MLA_DP  conditional JS 0.001 [-0.008, 0.009] | JS 0.003 [-0.003, 0.009]
+  human baseline, reference resampled (100 units): MLAdj - FM  conditional JS -0.111 [-0.153, -0.074] | JS -0.007 [-0.018, 0.003]
+  human baseline, reference resampled (100 units): MLAdj - ML  conditional JS -0.013 [-0.031, 0.005] | JS -0.016 [-0.034, 0.001]
+  human baseline, reference resampled (100 units): MLAdj - MLA_DP  conditional JS 0.001 [-0.009, 0.010] | JS 0.003 [-0.004, 0.010]
+
+2. Human labels corrected by lag samples of 0.1 s (0 = main analysis)
+  training sessions, lag 0, n 4993: conditional JS Random 0.171 FSM 0.383 ML 0.104 MLAdj 0.030 FM 0.055 MLA_DP 0.020 MLA_Tick 0.234 | human reactivity 0.202
+  training sessions, lag 1, n 4453: conditional JS Random 0.168 FSM 0.383 ML 0.098 MLAdj 0.028 FM 0.055 MLA_DP 0.021 MLA_Tick 0.247 | human reactivity 0.208
+  training sessions, lag 2, n 3923: conditional JS Random 0.169 FSM 0.396 ML 0.101 MLAdj 0.028 FM 0.048 MLA_DP 0.024 MLA_Tick 0.250 | human reactivity 0.162
+  training sessions, lag 3, n 3423: conditional JS Random 0.179 FSM 0.418 ML 0.113 MLAdj 0.032 FM 0.046 MLA_DP 0.033 MLA_Tick 0.246 | human reactivity 0.093
+  training sessions, without samples while crouching, n 2932: conditional JS Random 0.213 FSM 0.272 ML 0.239 MLAdj 0.147 FM 0.174 MLA_DP 0.134 MLA_Tick 0.238 | JS Random 0.161 FSM 0.105 ML 0.178 MLAdj 0.103 FM 0.126 MLA_DP 0.098 MLA_Tick 0.175 | human reactivity 0.208
+  human baseline, lag 0, n 5322: conditional JS Random 0.171 FSM 0.382 ML 0.075 MLAdj 0.063 FM 0.172 MLA_DP 0.062 MLA_Tick 0.329 | human reactivity 0.141
+  human baseline, lag 1, n 4640: conditional JS Random 0.173 FSM 0.384 ML 0.073 MLAdj 0.065 FM 0.172 MLA_DP 0.066 MLA_Tick 0.340 | human reactivity 0.125
+  human baseline, lag 2, n 3979: conditional JS Random 0.188 FSM 0.398 ML 0.077 MLAdj 0.064 FM 0.169 MLA_DP 0.068 MLA_Tick 0.333 | human reactivity 0.072
+  human baseline, lag 3, n 3406: conditional JS Random 0.220 FSM 0.427 ML 0.095 MLAdj 0.072 FM 0.176 MLA_DP 0.078 MLA_Tick 0.316 | human reactivity -0.014
+  human baseline, without samples while crouching, n 3974: conditional JS Random 0.250 FSM 0.324 ML 0.171 MLAdj 0.143 FM 0.270 MLA_DP 0.144 MLA_Tick 0.335 | JS Random 0.134 FSM 0.087 ML 0.176 MLAdj 0.143 FM 0.176 MLA_DP 0.143 MLA_Tick 0.324 | human reactivity 0.161
+
+3. Time within 4.5 m: JS divergence of the time shares
+  training sessions, lag 0: Random 0.204 FSM 0.319 ML 0.138 MLAdj 0.089 FM 0.101 MLA_DP 0.077 MLA_Tick 0.317 | human: idle 28.7%, median idle bout 0.53 s, defended within 1 s 54.5%, median reaction 0.41 s
+  training sessions, lag 2: Random 0.144 FSM 0.267 ML 0.089 MLAdj 0.064 FM 0.079 MLA_DP 0.050 MLA_Tick 0.382 | human: idle 22.0%, median idle bout 0.41 s, defended within 1 s 54.9%, median reaction 0.21 s
+  training sessions, lag 3: Random 0.122 FSM 0.248 ML 0.073 MLAdj 0.061 FM 0.076 MLA_DP 0.046 MLA_Tick 0.419 | human: idle 18.8%, median idle bout 0.40 s, defended within 1 s 55.3%, median reaction 0.10 s
+  human baseline, lag 0: Random 0.148 FSM 0.170 ML 0.147 MLAdj 0.175 FM 0.254 MLA_DP 0.164 MLA_Tick 0.598 | human: idle 19.0%, median idle bout 0.39 s, defended within 1 s 27.6%, median reaction 0.40 s
+  human baseline, lag 2: Random 0.110 FSM 0.134 ML 0.122 MLAdj 0.172 FM 0.254 MLA_DP 0.161 MLA_Tick 0.679 | human: idle 13.5%, median idle bout 0.29 s, defended within 1 s 28.3%, median reaction 0.21 s
+  human baseline, lag 3: Random 0.098 FSM 0.121 ML 0.116 MLAdj 0.177 FM 0.261 MLA_DP 0.165 MLA_Tick 0.721 | human: idle 10.9%, median idle bout 0.29 s, defended within 1 s 28.3%, median reaction 0.10 s
+
+4. Beyond 4.5 m: share of Move and Idle among the chosen actions
+  Move Random 1.000 FSM 1.000 ML 0.660 MLAdj 0.509 FM 1.000 MLA_DP 0.881 MLA_Tick 0.010
+  Idle Random 0.000 FSM 0.000 ML 0.329 MLAdj 0.484 FM 0.000 MLA_DP 0.110 MLA_Tick 0.906

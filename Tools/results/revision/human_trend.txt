@@ -41,4 +41,4 @@ Conditional JS of the controllers against each half
   MLAdj     first 0.075  second 0.061  all 0.063
   FM        first 0.152  second 0.205  all 0.172
   MLA_DP    first 0.076  second 0.059  all 0.062
-  MLA_Tick  first 0.357  second 0.324  all 0.339
+  MLA_Tick  first 0.346  second 0.316  all 0.329

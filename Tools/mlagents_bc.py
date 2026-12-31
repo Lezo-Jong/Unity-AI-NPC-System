@@ -195,11 +195,11 @@ def main():
             xte, yte = te[FEATURES].to_numpy(np.float32), te["action"].to_numpy(np.int64)
             for name, (x, y, ep) in {"MLA-BC-tick": tick_samples(raw[raw["session"] != s]),
                                      "MLA-BC-dp": dp_samples(dp[dp["session"] != s])}.items():
-                Ps = []
+                rs = []
                 for seed in args.seeds:
                     net, _, _ = train_mla(x, y, ep, seed, args.updates)
-                    Ps.append(softmax(logits(net, xte)))
-                r = metrics(np.mean(Ps, 0), yte, te, args.range)
+                    rs.append(metrics(softmax(logits(net, xte)), yte, te, args.range))
+                r = pd.DataFrame(rs).mean().to_dict()   # mean of the per-seed scores, as in heldout_eval.py
                 r.update(session=s, policy=name, n=len(te))
                 rows.append(r)
                 print("%s %-12s NLL %.3f  Brier %.3f  top1 %.3f  react %.3f/%.3f"

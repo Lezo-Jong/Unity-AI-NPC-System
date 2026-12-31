@@ -27,7 +27,7 @@ A sword-duel NPC in Unity that learns from logged human play (behavioral cloning
 | Training (decision-point samples, cross-validation grouped by log file) | `Tools/train.py` |
 | In-game inference (CPU, softmax sampling, about 0.09 ms per decision) | `MLBrain` |
 | Automated matches | `MatchRunner` |
-| Analysis | `Tools/analyze_conditional.py`, `Tools/time_metrics.py` |
+| Analysis | `Tools/analyze_conditional.py`, `Tools/time_metrics.py`, `Tools/robustness_checks.py` |
 
 ## Problems found and fixed
 

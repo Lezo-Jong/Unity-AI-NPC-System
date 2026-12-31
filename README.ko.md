@@ -27,7 +27,7 @@
 | 학습 (결정 시점 표본, 로그 파일 단위 교차검증) | `Tools/train.py` |
 | 게임 안 추론 (CPU, softmax 표본 추출, 결정당 약 0.09 ms) | `MLBrain` |
 | 자동 대전 | `MatchRunner` |
-| 분석 | `Tools/analyze_conditional.py`, `Tools/time_metrics.py` |
+| 분석 | `Tools/analyze_conditional.py`, `Tools/time_metrics.py`, `Tools/robustness_checks.py` |
 
 ## 문제와 해결 과정
 

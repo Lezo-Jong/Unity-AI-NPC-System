@@ -130,7 +130,7 @@ Two NPCs trained with the behavioral cloning module of Unity ML-Agents (Python `
 - `MLA_Tick` (`Assets/mla_bc_tick.onnx`): standard ML-Agents demonstrations, i.e. the action in progress at every 0.1 s step (10,449 samples).
 - `MLA_DP` (`Assets/mla_bc_dp.onnx`): the 6,274 decision-point samples used by our MLP.
 
-Run with the same MatchRunner settings and base seeds as `matches_swordcollider_v2/` (SwordCollider hit rule, attack range 4 m, time scale 1, 3 runs x 100 matches per controller, label `sw2_mla`). Models and held-out evaluation: `python Tools/mlagents_bc.py --data data/human --export Assets` and `--loso --seeds 0 1 2 3 4` (results in `Tools/results/mlagents_bc/`; requires Python 3.10 and `pip install mlagents==1.1.0`).
+Run with the same MatchRunner settings and base seeds as `matches_swordcollider_v2/` (SwordCollider hit rule, attack range 4 m, time scale 1, 3 runs x 100 matches per controller, label `sw2_mla`). Models and held-out evaluation: `python Tools/mlagents_bc.py --data data/human --export Assets` and `--loso --seeds 0 1 2 3 4` (results in `Tools/results/mlagents_bc/`; requires Python 3.10 and `pip install mlagents==1.1.0`). `loso_mlagents_bc.csv` holds the mean of the per-seed scores, as for the other models; `loso_log.txt` is the log of the earlier run, which scored the probabilities averaged over the seeds.
 
 ```
 python Tools/analyze_conditional.py --decisions "data/matches_swordcollider_v2/decisions_*.csv" "data/matches_mlagents_bc/decisions_*.csv" --matches "data/matches_swordcollider_v2/matches_*.csv" "data/matches_mlagents_bc/matches_*.csv" --human data/human
@@ -187,6 +187,12 @@ Additional analyses for the Technologies revision (trend over the 100 human matc
 
 ```bash
 python Tools/revision_analysis.py trend rate bins model
+```
+
+Checks of the human reference (resampling the human sessions and matches, animation transition before logged actions, samples while crouching, time-based measures against both references, behavior beyond 4.5 m):
+
+```bash
+python Tools/robustness_checks.py
 ```
 
 Outputs: `Tools/results/revision/`.

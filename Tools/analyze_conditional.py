@@ -59,7 +59,7 @@ def main():
     print(mo.groupby(["condition", "run"]).size().unstack().to_string())
 
     def binid(d):
-        return d["opp_attacking"].astype(int).astype(str) + "_" + pd.cut(d["dist"], DIST_BINS).astype(str)
+        return d["opp_attacking"].astype(int).astype(str) + "_" + pd.cut(d["dist"], DIST_BINS, include_lowest=True).astype(str)
 
     hu["b"] = binid(hu)
     dec["b"] = binid(dec)
