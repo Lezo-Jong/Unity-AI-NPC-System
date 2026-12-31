@@ -42,7 +42,7 @@ def main():
     ap.add_argument("--boot", type=int, default=400)
     args = ap.parse_args()
 
-    hfiles = sorted(glob.glob(os.path.join(args.human, "*.csv")))
+    hfiles = am.human_files(args.human)
     hu = build_decisions(pd.concat([pd.read_csv(f) for f in hfiles], ignore_index=True).dropna(), 3)
     hu = hu[hu["dist"] < args.range].copy()
     hu["label"] = [TRAIN_ACTIONS[a] for a in hu["action"]]
@@ -117,6 +117,16 @@ def main():
     print("| 사람 | – | – | – | 0 | 0 | %.3f | %.0f / %.0f | %.0f / %.0f |" % (
         react(hfree), 100 * rate(hfree, DEF, 1), 100 * rate(hfree, DEF, 0),
         100 * rate(hfree, ATK, 1), 100 * rate(hfree, ATK, 0)))
+
+    # 결정이 30개 미만인 구간은 위 표에서 조건별로 제외되므로, 모든 조건이 거친 구간만으로도 비교
+    n = dec.groupby(["condition", "b"]).size().unstack(fill_value=0).reindex(columns=weights.index, fill_value=0)
+    common = [b for b in weights.index if (n[b] >= 30).all()]
+    print("\n조건부 JS, 모든 조건이 거친 구간만 (%d/%d개; 제외: %s)" % (
+        len(common), len(weights), ", ".join(b for b in weights.index if b not in common) or "없음"))
+    for c in conds:
+        d = dec[dec["condition"] == c]
+        s = sum(weights[b] * am.js(am.dist_vec(d.loc[d["b"] == b, "label"]), human_bin[b]) for b in common)
+        print("  %s: %.3f" % (c, s / weights[common].sum()))
 
     print("\n조건 간 차이 (a − b, 경기 단위 부트스트랩 95% CI, * = 0 미포함)")
     for a, b in [("MLAdj", "FM"), ("MLAdj", "ML"), ("ML", "FM"),

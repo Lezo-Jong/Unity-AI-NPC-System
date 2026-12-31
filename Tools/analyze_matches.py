@@ -27,6 +27,15 @@ import pandas as pd
 from scipy.stats import fisher_exact, mannwhitneyu
 
 
+def human_files(folder):
+    """CombatDataLogger 기록만 고릅니다 (같은 폴더의 경기·타격 로그 CSV는 제외)."""
+    files = [f for f in sorted(glob.glob(os.path.join(folder, "*.csv")))
+             if "participant_id" in pd.read_csv(f, nrows=0).columns]
+    if not files:
+        sys.exit("사람 기록 CSV를 찾지 못했습니다: %s" % folder)
+    return files
+
+
 def wilson(k, n, z=1.96):
     if n == 0:
         return (np.nan, np.nan)
@@ -159,7 +168,7 @@ def human_likeness(args):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from train import build_decisions, ACTIONS as TRAIN_ACTIONS
 
-    hfiles = sorted(glob.glob(os.path.join(args.human, "*.csv")))
+    hfiles = human_files(args.human)
     hu = build_decisions(pd.concat([pd.read_csv(f) for f in hfiles], ignore_index=True).dropna(), 3)
     hu = hu[hu["dist"] < args.range]
     h = dist_vec([TRAIN_ACTIONS[a] for a in hu["action"]])

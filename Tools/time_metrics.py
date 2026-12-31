@@ -24,6 +24,9 @@ from itertools import combinations
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from analyze_matches import human_files
+
 RANGE = 4.5
 SLASHES = {"Slash", "Slash2", "Slash3"}
 GROUP = {"Idle": "Idle", "Move": "Move", "Slash": "Slash*", "Slash2": "Slash*", "Slash3": "Slash*",
@@ -90,7 +93,7 @@ def episode_metrics(times, states, inrange, opp_att, dt_cap):
 
 def human_episodes(human_dir):
     rows = []
-    for f in sorted(glob.glob(os.path.join(human_dir, "*.csv"))):
+    for f in human_files(human_dir):
         d = pd.read_csv(f).dropna(subset=["action_name"])
         d = d.sort_values("time")
         # 사망·부활 간격(>0.25 s)으로 구간을 나눔

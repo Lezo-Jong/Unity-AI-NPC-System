@@ -121,7 +121,7 @@ python Tools/analyze_conditional.py --decisions "data/matches_swordcollider_v2/d
 python Tools/time_metrics.py --decisions "data/matches_swordcollider_v2/decisions_*.csv" --matches "data/matches_swordcollider_v2/matches_*.csv" --human data/human
 ```
 
-The second command uses the human-baseline log (`P01_S90`, same opponent and rules, not used in training) as the human reference. Outputs: `Tools/results/*_swordcollider_v2*.txt`.
+The second command uses the human-baseline log (`P01_S90`, same opponent and rules, not used in training) as the human reference. The scripts read only the `CombatDataLogger` files in the `--human` folder and ignore the match and hit logs next to them. State bins with fewer than 30 decisions of a controller are left out of its conditional JS; the report also gives the values for the bins that all controllers visited. Outputs: `Tools/results/*_swordcollider_v2*.txt`.
 
 ## `matches_mlagents_bc/`: ML-Agents BC baselines (2026-11-26, 600 matches)
 
